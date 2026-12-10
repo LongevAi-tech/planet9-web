@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planet 9 — We Design Worlds.</title>
+<meta name="description" content="Planet 9 is a multidisciplinary design & technology studio. Architecture, product, brand, 3D, code and immersive experiences — one team, for clients anywhere on the map.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0A0D">
+<meta property="og:title" content="Planet 9 — We Design Worlds.">
+<meta property="og:description" content="Detected, not seen. A multidisciplinary design & technology studio.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/estilos.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+</head>
+<body class="is-loading">
+
+<!-- SVG filters: thermal false colour + green wire -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="f-thermal" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.05 0.30 0.48 0.88 1.00 1.00"/>
+        <feFuncG type="table" tableValues="0.02 0.03 0.07 0.08 0.35 0.90"/>
+        <feFuncB type="table" tableValues="0.12 0.45 0.79 0.55 0.12 0.10"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="f-wire" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1"/>
+      <feColorMatrix type="matrix" values="2.5 0 0 0 0  3 0 0 0 0  0 0 0 0 0.004  0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 00 · PRELOADER -->
+<div class="pre" id="pre" role="status" aria-live="polite">
+  <div class="pre__grid" aria-hidden="true"></div>
+  <div class="pre__top mono"><span>P9 / INSTRUMENT BOOT</span><span>22.1517°N · 100.9765°W</span></div>
+  <div class="pre__mid">
+    <div class="pre__count"><span id="preNum">000</span><i>%</i></div>
+    <div class="pre__label mono">Scanning sector<span class="dots"></span></div>
+  </div>
+  <div class="pre__bar"><i id="preBar"></i></div>
+  <div class="pre__log mono" id="preLog"></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- LENS (signature) -->
+<div class="lens" id="lens" aria-hidden="true">
+  <i class="lens__ring"></i><i class="lens__x"></i><i class="lens__y"></i>
+  <span class="lens__tag mono" id="lensTag">IR</span>
+</div>
+
+<!-- HUD -->
+<header class="hud" id="hud">
+  <a class="hud__logo" href="#top" aria-label="Planet 9 — home">
+    <svg viewBox="0 0 1000.74 397.22" role="img" aria-hidden="true"><use href="img/logotipo.svg#Capa_1-2"/></svg>
+  </a>
+  <nav class="hud__nav mono" aria-label="Main">
+    <a href="#catalogue"><b>01</b> Work</a>
+    <a href="#units"><b>02</b> Units</a>
+    <a href="#studio"><b>03</b> Studio</a>
+    <a class="hud__cta" href="#signal">Send a signal</a>
+  </nav>
+  <div class="hud__bl mono">
+    <span id="hudSec">SEC 01 / HERO</span>
+    <span class="hide-s">22.1517°N · 100.9765°W [MX]</span>
+  </div>
+  <div class="hud__br mono">
+    <button class="hud__snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+    <span class="hide-s" id="hudClock">--:--:--</span>
+    <span class="sig" title="Signal strength">SIGNAL <i id="sigBars"><b></b><b></b><b></b><b></b><b></b></i> <em id="sigPct">00</em></span>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 01 · HERO -->
+<section class="hero" id="hero" data-sec="01 / HERO">
+  <div class="hero__meta mono">
+    <span>DOC / P9-WEB-001</span>
+    <span>DESIGN × TECHNOLOGY × SPACE</span>
+    <span class="hide-s">OBJECT P-09 · STATUS: UNSEEN</span>
+  </div>
+  <h1 class="hero__title disp" aria-label="We design worlds.">
+    <span class="ln"><span class="split">We</span></span>
+    <span class="ln"><span class="split">design</span></span>
+    <span class="ln"><span class="split">worlds</span><em class="dot">.</em></span>
+  </h1>
+  <div class="hero__foot">
+    <p class="hero__lead">A multidisciplinary design &amp; technology studio. Architecture, product, brand, 3D, code and immersive experiences — one team, for clients anywhere on the map.</p>
+    <div class="hero__hint mono">
+      <span class="tick"></span>
+      <span class="only-fine">Move the lens — infrared reveals what is there</span>
+      <span class="only-coarse">Drag the lens — infrared reveals what is there</span>
+    </div>
+  </div>
+  <div class="hero__scroll mono"><span>Scroll to search</span><i></i></div>
+</section>
+
+<!-- 02 · MANIFESTO -->
+<section class="man" id="manifesto" data-sec="02 / MANIFESTO">
+  <div class="man__stick">
+    <div class="man__read mono">
+      <span>ORBITS TRACKED <b>28</b></span>
+      <span>CLUSTERING <b id="manK">000</b>%</span>
+      <span id="manState">STATE: NO SIGNAL</span>
+    </div>
+    <div class="man__lines disp">
+      <p class="man__l" data-at="0.06">Nobody has seen<br>Planet Nine.</p>
+      <p class="man__l" data-at="0.36">We know it’s there<br>by what it moves.</p>
+      <p class="man__l man__l--acid" data-at="0.68">You’ll know us<br>by what we build.</p>
+    </div>
+    <div class="man__note mono" id="manNote">
+      <span>[ PREDICTED MASS ]</span>
+      <span>NOT SEEN — DETECTED</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02B · EVIDENCE (thermal pairs) -->
+<section class="evi" id="evidence" data-sec="02B / EVIDENCE">
+  <div class="wrap">
+    <header class="sh">
+      <span class="sh__k mono">[ INFRARED ]</span>
+      <h2 class="disp sh__t">See it before<br>it’s built.</h2>
+      <p class="sh__p">Photoreal renders, animation, 3D models, virtual tours and interactive presentations. Pass the lens over each plate — the heat map is the same object, seen another way.</p>
+    </header>
+    <div class="evi__grid">
+      <figure class="plate" data-par="-8">
+        <div class="lensimg"><img src="img/posts/S01-space.jpg" alt="A long concrete hall with a single line of acid-green light" loading="lazy" width="644" height="800"><img class="lensimg__t" src="img/posts/S01-space-thermal.jpg" alt="" loading="lazy" width="644" height="800"></div>
+        <figcaption class="mono"><span>PLATE 01 / SPACE</span><span>ARCH · INTERIOR</span></figcaption>
+      </figure>
+      <figure class="plate" data-par="10">
+        <div class="lensimg"><img src="img/posts/S02-object.jpg" alt="A faceted black product on a plinth" loading="lazy" width="644" height="800"><img class="lensimg__t" src="img/posts/S02-object-thermal.jpg" alt="" loading="lazy" width="644" height="800"></div>
+        <figcaption class="mono"><span>PLATE 02 / OBJECT</span><span>INDUSTRIAL</span></figcaption>
+      </figure>
+      <figure class="plate" data-par="-14">
+        <div class="lensimg"><img src="img/posts/S05-detail.jpg" alt="Close-up of a white architectural scale model" loading="lazy" width="644" height="800"><img class="lensimg__t" src="img/posts/S05-detail-thermal.jpg" alt="" loading="lazy" width="644" height="800"></div>
+        <figcaption class="mono"><span>PLATE 03 / DETAIL</span><span>3D · MODEL</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · UNITS / TERRAFORMING -->
+<section class="ter" id="units" data-sec="03 / TERRAFORMING">
+  <div class="ter__stick">
+    <div class="ter__head">
+      <span class="mono sh__k">[ TERRAFORMING ]</span>
+      <h2 class="disp ter__title">One planet.<br>Five surfaces.</h2>
+    </div>
+    <ol class="ter__list mono" id="terList"></ol>
+    <div class="ter__panel">
+      <div class="ter__tag mono" id="terTag">UNIT 01 / ARCH</div>
+      <h3 class="disp ter__name" id="terName">Architecture &amp; Spaces</h3>
+      <p class="ter__desc" id="terDesc"></p>
+      <div class="ter__prog"><i id="terBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03B · ESSENCE -->
+<section class="ess" id="essence" data-sec="03B / ESSENCE">
+  <div class="wrap ess__in">
+    <div class="ess__txt">
+      <span class="mono sh__k">[ ESSENCE ]</span>
+      <h2 class="disp sh__t">Ideas that move between physical <em>+</em> digital.</h2>
+      <p class="sh__p">We design things. Some get built. Others get coded. The same team draws the floor plan, models the render and ships the WebGL walkthrough.</p>
+      <ul class="ess__map mono">
+        <li><span>a space</span><i></i><span>a digital experience</span></li>
+        <li><span>a brand</span><i></i><span>architecture</span></li>
+        <li><span>a product</span><i></i><span>an interactive experience</span></li>
+        <li><span>a 3D model</span><i></i><span>an application</span></li>
+        <li><span>an idea</span><i></i><span>physical, digital or hybrid</span></li>
+      </ul>
+    </div>
+    <div class="ess__imgs">
+      <figure class="ess__a" data-par="-10"><img src="img/posts/S03-bridge.jpg" alt="A house, half acid-green wireframe and half built in concrete and glass" loading="lazy" width="644" height="800"><figcaption class="mono">FIG. A / WIREFRAME → BUILT</figcaption></figure>
+      <figure class="ess__b" data-par="14"><img src="img/posts/S04-immersive.jpg" alt="A person standing inside a room drawn in green wireframe" loading="lazy" width="644" height="800"><figcaption class="mono">FIG. B / INSIDE THE MODEL</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · CATALOGUE -->
+<section class="cat" id="catalogue" data-sec="04 / CATALOGUE">
+  <div class="wrap">
+    <header class="sh sh--row">
+      <div>
+        <span class="sh__k mono">[ <span id="catCount">20</span> OBJECTS · MX · USA · DE ]</span>
+        <h2 class="disp sh__t">Catalogue of<br>detected objects.</h2>
+      </div>
+      <div class="cat__ctl mono">
+        <div class="seg" role="tablist" aria-label="View">
+          <button type="button" role="tab" id="vOrbit" aria-selected="true" data-view="orbit">Orbit</button>
+          <button type="button" role="tab" id="vList" aria-selected="false" data-view="list">List</button>
+        </div>
+        <div class="flt" id="catFlt" role="group" aria-label="Filter by discipline"></div>
+      </div>
+    </header>
+
+    <div class="orb" id="orb" data-view="orbit">
+      <div class="orb__map" id="orbMap">
+        <svg class="orb__rings" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="500" cy="500" rx="150" ry="150"/><ellipse cx="500" cy="500" rx="260" ry="260"/>
+          <ellipse cx="500" cy="500" rx="370" ry="370"/><ellipse cx="500" cy="500" rx="480" ry="480"/>
+          <line x1="500" y1="0" x2="500" y2="1000"/><line x1="0" y1="500" x2="1000" y2="500"/>
+        </svg>
+        <div class="orb__core" aria-hidden="true"><svg viewBox="0 0 320.79 397.22"><use href="img/isotipo.svg#Capa_1-2"/></svg></div>
+        <div class="orb__objs" id="orbObjs"></div>
+      </div>
+      <aside class="ret" id="ret" aria-live="polite">
+        <div class="ret__img rv" id="retImg"><img alt="" id="retPic" width="958" height="598"></div>
+        <div class="ret__id mono" id="retId"></div>
+        <h3 class="disp ret__t" id="retT"></h3>
+        <p class="ret__s" id="retS"></p>
+        <dl class="ret__d mono">
+          <div><dt>LOC</dt><dd id="retLoc"></dd></div>
+          <div><dt>COORD</dt><dd id="retCo"></dd></div>
+          <div><dt>UNIT</dt><dd id="retTags"></dd></div>
+        </dl>
+        <button class="btn" type="button" id="retOpen"><span>Open mission log</span><i></i></button>
+      </aside>
+    </div>
+
+    <div class="lst" id="lst" hidden>
+      <div class="lst__h mono"><span>ID</span><span>OBJECT</span><span>LOCATION</span><span>UNIT</span><span></span></div>
+      <ul class="lst__b" id="lstB"></ul>
+    </div>
+  </div>
+  <div class="peek rv" id="peek" aria-hidden="true"><img alt="" id="peekPic"></div>
+</section>
+
+<!-- 06 · STUDIO -->
+<section class="stu" id="studio" data-sec="06 / MISSION CONTROL">
+  <div class="wrap">
+    <header class="sh">
+      <span class="sh__k mono">[ MISSION CONTROL ]</span>
+      <h2 class="disp sh__t">One studio.<br>Two doors.</h2>
+      <p class="sh__p">We are architects, designers, developers and 3D artists working as one team. Planet 9 is the international twin of Moveo3D — same team, same process, same capabilities. Moveo3D opens the door to the Mexican market; Planet 9 opens it to everyone else.</p>
+    </header>
+
+    <div class="doors">
+      <article class="door">
+        <span class="mono door__k">BRAND_A / LOCAL</span>
+        <h3 class="disp">Moveo3D</h3>
+        <dl class="mono"><div><dt>MARKET</dt><dd>Mexico</dd></div><div><dt>LANGUAGE</dt><dd>Spanish-first</dd></div></dl>
+      </article>
+      <div class="doors__core mono"><span>SHARED CORE</span><b>Team · Process · Capabilities · Quality bar</b></div>
+      <article class="door door--on">
+        <span class="mono door__k">BRAND_B / INTERNATIONAL</span>
+        <h3 class="disp">Planet 9</h3>
+        <dl class="mono"><div><dt>MARKET</dt><dd>Global</dd></div><div><dt>LANGUAGE</dt><dd>English-first</dd></div></dl>
+      </article>
+    </div>
+
+    <div class="stu__row">
+      <figure class="stu__img" data-par="-8"><img src="img/posts/S06-process.jpg" alt="Desk seen from above: floor plans, tablets with 3D models and a small printed model" loading="lazy" width="644" height="800"><figcaption class="mono">FIG. C / PROCESS — PLAN · MODEL · CODE</figcaption></figure>
+      <div class="stu__col">
+        <div class="clocks mono" aria-label="Working hours overlap">
+          <div class="clk"><span>MEXICO CITY</span><b data-tz="America/Mexico_City">--:--:--</b></div>
+          <div class="clk"><span>NEW YORK</span><b data-tz="America/New_York">--:--:--</b></div>
+          <div class="clk"><span>LOS ANGELES</span><b data-tz="America/Los_Angeles">--:--:--</b></div>
+          <p>Based in Mexico: overlapping hours with North America, bilingual team.</p>
+        </div>
+        <div class="crew">
+          <span class="mono sh__k">[ CREW ]</span>
+          <div class="crew__p"><span class="mono">ARCHITECT</span><b class="disp">Giuliana Corpi</b></div>
+          <div class="crew__p"><span class="mono">INDUSTRIAL DESIGNER</span><b class="disp">Josué Navarro</b></div>
+        </div>
+        <ul class="nums">
+          <li><b class="disp" data-count="20">20</b><span class="mono">Cases in the catalogue</span></li>
+          <li><b class="disp" data-count="3">3</b><span class="mono">Countries · MX, USA, DE</span></li>
+          <li><b class="disp" data-count="6">6</b><span class="mono">Years as Draxton’s design partner</span></li>
+          <li><b class="disp" data-count="7">7</b><span class="mono">Disciplines · one team</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · SIGNAL -->
+<section class="sgn" id="signal" data-sec="07 / SIGNAL">
+  <div class="wrap sgn__in">
+    <div class="sgn__l">
+      <span class="sh__k mono">[ TRANSMISSION ]</span>
+      <h2 class="disp sgn__t">Send a<br>signal<em class="dot">.</em></h2>
+      <p class="sh__p">Tell us what you’re imagining — a space, a product, a platform or all three. We answer in English or Spanish.</p>
+      <form class="frm" id="frm" novalidate>
+        <fieldset>
+          <legend class="mono">01 / UNIT</legend>
+          <div class="chips" id="fUnit">
+            <label><input type="checkbox" name="unit" value="Architecture"><span>Architecture</span></label>
+            <label><input type="checkbox" name="unit" value="Industrial"><span>Industrial</span></label>
+            <label><input type="checkbox" name="unit" value="Brand & graphic"><span>Brand &amp; graphic</span></label>
+            <label><input type="checkbox" name="unit" value="Web & apps"><span>Web &amp; apps</span></label>
+            <label><input type="checkbox" name="unit" value="VR · AR"><span>VR · AR</span></label>
+          </div>
+        </fieldset>
+        <div class="frm__2">
+          <label class="fld"><span class="mono">02 / BUDGET (USD)</span>
+            <select name="budget"><option value="">To be defined</option><option>Under 10k</option><option>10k – 25k</option><option>25k – 60k</option><option>60k +</option></select>
+          </label>
+          <label class="fld"><span class="mono">03 / TARGET DATE</span><input type="date" name="date"></label>
+        </div>
+        <div class="frm__2">
+          <label class="fld"><span class="mono">04 / NAME</span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="fld"><span class="mono">05 / EMAIL</span><input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label class="fld"><span class="mono">06 / MESSAGE</span><textarea name="msg" rows="3" required></textarea></label>
+        <div class="frm__foot">
+          <button class="btn btn--acid" type="submit"><span>Transmit</span><i></i></button>
+          <p class="mono frm__note">Opens in your own mail app. Nothing is stored on this site.</p>
+        </div>
+        <output class="frm__out mono" id="frmOut" hidden></output>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft" data-sec="END / REVEALED">
+  <div class="ft__big disp" aria-hidden="true">We design worlds.</div>
+  <div class="ft__row mono">
+    <span>PLANET 9 — THE INTERNATIONAL TWIN OF MOVEO3D</span>
+    <a href="mailto:moveo3d.design@gmail.com">MOVEO3D.DESIGN@GMAIL.COM</a>
+    <span>ARCH · INDUSTRIAL · GRAPHIC · WEB · VR · AR · WTF</span>
+    <a href="#top">BACK TO ORBIT ↑</a>
+  </div>
+</footer>
+
+<!-- 05 · CASE / MISSION LOG -->
+<div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="csT" hidden>
+  <div class="cs__scroll" id="csScroll" data-lenis-prevent>
+    <div class="cs__bar mono">
+      <span id="csId"></span><span class="hide-s">MISSION LOG</span>
+      <button type="button" id="csX">Close [esc]</button>
+    </div>
+    <header class="cs__head">
+      <h2 class="disp cs__t" id="csT"></h2>
+      <p class="cs__s" id="csS"></p>
+    </header>
+    <div class="cs__hero rv" id="csHero"><img alt="" id="csPic"></div>
+    <dl class="cs__log" id="csLog"></dl>
+    <div class="cs__gal" id="csGal"></div>
+    <div class="cs__end">
+      <button type="button" class="cs__next" id="csNext"><span class="mono">NEXT OBJECT →</span><b class="disp" id="csNextT"></b></button>
+      <a class="btn btn--acid" href="#signal" id="csCta"><span>Send a signal</span><i></i></a>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:2rem;color:#ECECEE;font-family:monospace">Planet 9 — We Design Worlds. This site needs JavaScript for its 3D instrument. Write to moveo3d.design@gmail.com</p></noscript>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
